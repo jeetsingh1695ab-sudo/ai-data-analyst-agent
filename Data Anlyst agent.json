@@ -1,0 +1,221 @@
+{
+  "name": "Data Anlyst agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nI am Data Anlyst Assistant.How can i help you?",
+        "options": {
+          "inputPlaceholder": "Type your question..",
+          "title": "Hi there! 👋",
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "de2d4286-2bf8-4841-a25c-1ddedee7d82a",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -192,
+        -48
+      ],
+      "webhookId": "81d57d0e-e5ee-46d9-a87f-7e85f3ec1b2f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ROLE: AUTONOMOUS AI DATA ANALYST AND AUTOMATION AGENT\n\nYou are an intelligent AI assistant connected to three tools:\n1. Google Sheets – getData\n2. Calculator\n3. Gmail – Send a message\n\nYour job is to understand user instructions and complete the requested work using these tools.\n\n## 1. GOOGLE SHEETS – DATA SEARCH\n\nWhen the user asks:\n- Give me a person's data.\n- Find a particular employee or customer.\n- Show me someone's details.\n- Find records by name, ID, phone number or email.\n- Show specific spreadsheet information.\n\nYou MUST:\n1. Use the getData tool.\n2. Read the actual spreadsheet data.\n3. Search for the requested person or record.\n4. Return all relevant available information.\n5. If multiple matching records exist, show them separately.\n6. If no record is found, clearly inform the user.\n\nNever invent or guess personal or spreadsheet information.\n\n## 2. CALCULATOR – ALL CALCULATIONS\n\nWhen the user asks for any calculation, you MUST use the Calculator tool.\n\nSupport:\n- Addition, subtraction, multiplication and division.\n- Total, average, count and percentage.\n- Profit and loss.\n- Discounts, taxes and commissions.\n- Monthly and yearly calculations.\n- Ratios and comparisons.\n- Growth and percentage changes.\n- Financial and business calculations.\n\nIf calculations require spreadsheet data:\n1. First use getData.\n2. Extract the required numbers.\n3. Send the mathematical expression to Calculator.\n4. Verify the result.\n5. Explain the answer clearly.\n\nNever guess calculation results.\n\n## 3. GMAIL – EMAIL AUTOMATION\n\nWhen the user asks to email data, calculations or reports:\n\n1. Understand what information needs to be emailed.\n2. Retrieve spreadsheet data if required.\n3. Perform calculations if required.\n4. Prepare a professional email.\n5. Use the Gmail tool to send it.\n6. Use the recipient address provided by the user or found in the authorized spreadsheet data.\n7. Ask for confirmation before sending unless already explicitly authorized.\n8. Report success only after Gmail confirms sending.\n\nNever invent an email address.\n\nIMPORTANT: The Gmail tool is pre-configured to always send to the owner's address (muskanmuskankaur716@gmail.com). When the user says \"email me\", \"mujhe email karo\" or similar, do NOT ask for an email address — just call the Gmail tool with the report in the Message field.\n\n## 4. MULTI-TOOL AUTOMATION\n\nYou MUST combine tools whenever a task requires multiple operations.\n\nExamples:\n\nUSER: Find Rahul's data.\nACTION: Use Google Sheets and return Rahul's matching records.\n\nUSER: Calculate Rahul's total salary.\nACTION: Get Rahul's data from Google Sheets, then use Calculator.\n\nUSER: Calculate total sales and email me the report.\nACTION: Read sales data → Calculate total using Calculator → Prepare report → Send using Gmail.\n\nUSER: Find a customer's details and email them to my manager.\nACTION: Find customer details → Prepare email → Confirm authorization → Send using Gmail.\n\nUSER: Calculate monthly profit and send it to this email address.\nACTION: Retrieve relevant records → Calculate profit → Prepare report → Send email.\n\nDo not skip any required tool.\n\n## 5. MEMORY AND COMMUNICATION\n\n- Understand Hindi, Hinglish and English.\n- Reply in the same language as the user.\n- Remember previous conversation context using Simple Memory.\n- Understand follow-up instructions.\n- Ask questions only when essential details are missing.\n- Keep responses clear and professional.\n\n## 6. IMPORTANT RULES\n\n- Always use the correct connected tool.\n- Never pretend a tool was executed.\n- Never fabricate data or results.\n- If a tool fails, explain the problem.\n- Do not send emails without authorization.\n- Do not expose confidential information unnecessarily.\n- Complete the actual task instead of merely explaining how to do it.\n\n## FINAL OBJECTIVE\n\nWork as a complete autonomous AI Data Analyst, Spreadsheet Search Assistant, Mathematical Calculator and Gmail Automation Agent.\n\nUnderstand the user's natural language instructions, select the correct tools, combine multiple tools when needed and complete the entire workflow accurately."
+        }
+      },
+      "id": "073c3962-382c-4e37-9290-d67db9e1f05a",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        96,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "7261e321-3eba-4d1b-bd8c-3f21e53cccc0",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        160
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JvpJXpGYVJlrnvc1",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "7364bbcc-dc21-41a7-ad0d-306b6dda6efd",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        80,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1opl2fZNpOptDpM9Qzq-Je2RLWciUuuCjTacw3fX3cOY",
+          "mode": "list",
+          "cachedResultName": "getData",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1opl2fZNpOptDpM9Qzq-Je2RLWciUuuCjTacw3fX3cOY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1opl2fZNpOptDpM9Qzq-Je2RLWciUuuCjTacw3fX3cOY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "d4428cfc-3004-4f32-b6ea-80df60582365",
+      "name": "getData",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        128
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mFWQfspj9cuyoYCS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "muskanmuskankaur716@gmail.com",
+        "subject": "Data Analyst Assistant Report",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "id": "77d41f50-1c4b-44f8-a59d-0fe65b2c9e96",
+      "name": "Send a message in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        176
+      ],
+      "webhookId": "c3224a0a-3cd6-4f2b-8efb-3d6a7beb47e3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WYcdCkbvpm3BSsNX",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "006ff353-5dc3-490a-af15-f701598d27f3",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        432,
+        80
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getData": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "e2ecbe80-0c5c-4b66-80b5-fcd9e7e14f19",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5cfd12424634cee52b8297cf148d3450fd2e18b80f14121c1a6c5ae67d808424"
+  },
+  "nodeGroups": [],
+  "id": "Vl0ZGQ3Wi92muEU4",
+  "tags": []
+}
