@@ -32,10 +32,11 @@ The AI Data Analyst Agent helps users analyze data and obtain meaningful insight
 4. AI analyzes the relevant information.
 5. Important insights and patterns are identified.
 6. The agent generates an understandable response.
-
 ## Workflow Screenshots
 
-Add your actual n8n workflow screenshots here.
+### AI Data Analyst Agent Workflow
+
+![AI Data Analyst Agent](Screenshot%202026-12-26%20203306.png)
 
 ## Project Benefits
 
